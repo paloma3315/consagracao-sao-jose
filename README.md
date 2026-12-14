@@ -16,6 +16,18 @@ Link direto para o arquivo:
 https://github.com/paloma3315/consagracao-sao-jose/releases/latest/download/consagracao-sao-jose.apk
 ```
 
+## QR code para compartilhar
+
+Aponte a câmera do celular para o código abaixo. Ele abre o download direto do APK:
+
+![QR code para baixar o APK](docs/qrcode-apk.png)
+
+O QR code também está disponível como arquivo na release:
+
+```text
+https://github.com/paloma3315/consagracao-sao-jose/releases/latest/download/qrcode-apk.png
+```
+
 Depois de baixar, abra o arquivo no celular. O Android pode pedir permissão para instalar aplicativos de fontes desconhecidas; permita apenas para o navegador ou gerenciador de arquivos usado no download.
 
 O APK é assinado com a chave de desenvolvimento do projeto, adequado para distribuição gratuita direta e testes. Para publicar na Play Store, é necessário configurar uma chave de produção e seguir as políticas da loja.
