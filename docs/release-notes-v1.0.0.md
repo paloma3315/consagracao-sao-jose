@@ -25,13 +25,17 @@ Aplicativo católico para Android que acompanha a preparação de 33 dias para a
 
 O APK é assinado com a chave de desenvolvimento do projeto e é adequado para distribuição gratuita direta e testes. Para publicar na Google Play Store será necessário gerar um build com chave de produção e seguir as políticas da loja.
 
+## QR code
+
+![QR code para baixar o APK](https://github.com/paloma3315/consagracao-sao-jose/releases/download/v1.0.0/qrcode-apk.png)
+
 ## Segurança do arquivo
 
 - Tamanho: 107.112.916 bytes (aproximadamente 102 MB)
 - SHA-256:
 
 ```text
-2B040C4C8611A407642E5D7F0F2590DD787EC75BF13A2D1553416CD30456CB8D
+c97bfa93a5769b45e31440921fdd6a1e5129590997589530853136894e39823a
 ```
 
 ## Código-fonte
