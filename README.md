@@ -11,7 +11,7 @@ Aplicativo católico para Android e iOS que acompanha o fiel na preparação de 
 ## Android e iOS
 
 - **Android:** APK gratuito publicado nas Releases. Veja o link abaixo.
-- **iOS:** o projeto está preparado para iPhone/iPad. O workflow `.github/workflows/ios-simulator.yml` compila o app no macOS do GitHub Actions. Para instalar no iPhone e enviar ao TestFlight é necessário ter uma conta **Apple Developer Program** e configurar as credenciais no EAS. O passo a passo está em [docs/ios-testflight.md](docs/ios-testflight.md).
+- **iOS:** o projeto está preparado para iPhone/iPad. O workflow `.github/workflows/ios-simulator.yml` compila o app no macOS do GitHub Actions e foi validado com sucesso em 14/12/2026 (app de simulador gerado). Para instalar no iPhone e enviar ao TestFlight é necessário ter uma conta **Apple Developer Program** e configurar as credenciais no EAS. O passo a passo está em [docs/ios-testflight.md](docs/ios-testflight.md).
 
 ## Baixar o APK para Android
 

@@ -12,6 +12,7 @@ com.consagracaosaojose.app
 
 - Projeto compatível com iOS (Expo SDK 58).
 - Workflow `.github/workflows/ios-simulator.yml` que compila o app no macOS do GitHub Actions e salva o app de simulador como artefato.
+- **Compilação iOS validada com sucesso em 14/12/2026** no runner `macos-26-intel` (app de simulador gerado em 46 minutos).
 - Perfil `ios-simulator` no `eas.json` para builds de simulador via EAS.
 - Configuração de assinatura e envio a ser feita na sua conta Apple.
 
