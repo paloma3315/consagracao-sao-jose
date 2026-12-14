@@ -4,6 +4,16 @@ Aplicativo católico para Android e iOS que acompanha o fiel na preparação de 
 
 ![Tela inicial](docs/screenshots/inicio.jpg)
 
+## Baixar o APK para Android
+
+A versão para Android é publicada na página de Releases deste repositório:
+
+**[Baixar o APK mais recente](../../releases/latest)**
+
+Depois de baixar, abra o arquivo no celular. O Android pode pedir permissão para instalar aplicativos de fontes desconhecidas; permita apenas para o navegador ou gerenciador de arquivos usado no download.
+
+O APK é assinado com a chave de desenvolvimento do projeto, adequado para distribuição gratuita direta e testes. Para publicar na Play Store, é necessário configurar uma chave de produção e seguir as políticas da loja.
+
 ## O que o aplicativo oferece
 
 - **Início** com menu completo, arte sacra e retomada da caminhada.
