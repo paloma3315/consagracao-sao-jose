@@ -28,6 +28,24 @@ O QR code também está disponível como arquivo na release:
 https://github.com/paloma3315/consagracao-sao-jose/releases/latest/download/qrcode-apk.png
 ```
 
+## Imagem para Stories
+
+Arte vertical 1080×1920 para Instagram Stories, WhatsApp Status ou outras redes:
+
+<img src="docs/story-divulgacao.png" width="360" alt="Story de divulgação do aplicativo">
+
+Arquivo na release:
+
+```text
+https://github.com/paloma3315/consagracao-sao-jose/releases/latest/download/story-divulgacao.png
+```
+
+Ao publicar no Instagram, adicione também o sticker de link com:
+
+```text
+https://github.com/paloma3315/consagracao-sao-jose/releases/latest
+```
+
 Depois de baixar, abra o arquivo no celular. O Android pode pedir permissão para instalar aplicativos de fontes desconhecidas; permita apenas para o navegador ou gerenciador de arquivos usado no download.
 
 O APK é assinado com a chave de desenvolvimento do projeto, adequado para distribuição gratuita direta e testes. Para publicar na Play Store, é necessário configurar uma chave de produção e seguir as políticas da loja.
