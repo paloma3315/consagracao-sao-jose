@@ -8,7 +8,13 @@ Aplicativo católico para Android e iOS que acompanha o fiel na preparação de 
 
 A versão para Android é publicada na página de Releases deste repositório:
 
-**[Baixar o APK mais recente](../../releases/latest)**
+**[Baixar o APK mais recente](https://github.com/paloma3315/consagracao-sao-jose/releases/latest)**
+
+Link direto para o arquivo:
+
+```text
+https://github.com/paloma3315/consagracao-sao-jose/releases/latest/download/consagracao-sao-jose.apk
+```
 
 Depois de baixar, abra o arquivo no celular. O Android pode pedir permissão para instalar aplicativos de fontes desconhecidas; permita apenas para o navegador ou gerenciador de arquivos usado no download.
 
