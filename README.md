@@ -4,6 +4,10 @@ Aplicativo católico para Android e iOS que acompanha o fiel na preparação de 
 
 ![Tela inicial](docs/screenshots/inicio.jpg)
 
+## Organização do projeto
+
+- [GitHub Project — Consagração a São José](https://github.com/users/paloma3315/projects/2)
+
 ## Baixar o APK para Android
 
 A versão para Android é publicada na página de Releases deste repositório:
