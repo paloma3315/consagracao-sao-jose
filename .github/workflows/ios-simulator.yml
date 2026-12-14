@@ -10,7 +10,7 @@ jobs:
   build-ios:
     name: Compilar no macOS
     runs-on: macos-26-intel
-    timeout-minutes: 60
+    timeout-minutes: 120
 
     steps:
       - name: Baixar o código
@@ -60,8 +60,10 @@ jobs:
             -scheme "$SCHEME" \
             -configuration Debug \
             -sdk iphonesimulator \
-            -destination 'generic/platform=iOS Simulator' \
+            -arch x86_64 \
             -derivedDataPath build \
+            ONLY_ACTIVE_ARCH=YES \
+            COMPILER_INDEX_STORE_ENABLE=NO \
             CODE_SIGNING_ALLOWED=NO \
             build
 
