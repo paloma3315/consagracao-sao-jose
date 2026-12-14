@@ -35,12 +35,23 @@ jobs:
 
       - name: Descobrir workspace e scheme
         run: |
+          set -e
           WORKSPACE=$(find ios -maxdepth 1 -name '*.xcworkspace' | head -n 1)
-          SCHEME=$(xcodebuild -list -workspace "$WORKSPACE" -json | jq -r '.workspace.schemes[0]')
+          APP_SCHEME=$(basename "$WORKSPACE" .xcworkspace)
+          echo "Workspace: $WORKSPACE"
+          echo "Schemes encontrados:"
+          xcodebuild -list -workspace "$WORKSPACE" -json | jq -r '.workspace.schemes[]'
+          SCHEME=$(xcodebuild -list -workspace "$WORKSPACE" -json | jq -r '.workspace.schemes[]' | grep -x "$APP_SCHEME" | head -n 1 || true)
+          if [ -z "$SCHEME" ]; then
+            SCHEME=$(xcodebuild -list -workspace "$WORKSPACE" -json | jq -r '.workspace.schemes[]' | grep -viE '^(Pods|boost|React|Expo)' | head -n 1 || true)
+          fi
+          if [ -z "$SCHEME" ]; then
+            echo "Nenhum scheme de aplicativo encontrado."
+            exit 1
+          fi
           echo "WORKSPACE=$WORKSPACE" >> "$GITHUB_ENV"
           echo "SCHEME=$SCHEME" >> "$GITHUB_ENV"
-          echo "Workspace: $WORKSPACE"
-          echo "Scheme: $SCHEME"
+          echo "Scheme escolhido: $SCHEME"
 
       - name: Compilar app para simulador
         run: |
@@ -56,9 +67,16 @@ jobs:
 
       - name: Empacotar app do simulador
         run: |
-          APP=$(find build/Build/Products/Debug-iphonesimulator -maxdepth 1 -name '*.app' | head -n 1)
+          set -e
+          APP=$(find build/Build/Products/Debug-iphonesimulator -maxdepth 1 -name '*.app' -print -quit)
+          if [ -z "$APP" ]; then
+            echo "App de simulador não encontrado. Conteúdo da pasta:"
+            find build/Build/Products -maxdepth 3 -type d || true
+            exit 1
+          fi
           echo "APP=$APP"
           ditto -c -k --sequesterRsrc --keepParent "$APP" ios-simulator-app.zip
+          ls -lh ios-simulator-app.zip
 
       - name: Salvar artefato
         uses: actions/upload-artifact@v4
