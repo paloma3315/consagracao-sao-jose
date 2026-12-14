@@ -44,3 +44,7 @@ example
 
 # temporary exports
 .tmp-export-*
+
+# APK build output
+apk-build/
+*.apk
