@@ -8,6 +8,11 @@ Aplicativo católico para Android e iOS que acompanha o fiel na preparação de 
 
 - [GitHub Project — Consagração a São José](https://github.com/users/paloma3315/projects/2)
 
+## Android e iOS
+
+- **Android:** APK gratuito publicado nas Releases. Veja o link abaixo.
+- **iOS:** o projeto está preparado para iPhone/iPad. O workflow `.github/workflows/ios-simulator.yml` compila o app no macOS do GitHub Actions. Para instalar no iPhone e enviar ao TestFlight é necessário ter uma conta **Apple Developer Program** e configurar as credenciais no EAS. O passo a passo está em [docs/ios-testflight.md](docs/ios-testflight.md).
+
 ## Baixar o APK para Android
 
 A versão para Android é publicada na página de Releases deste repositório:

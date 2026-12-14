@@ -1,0 +1,68 @@
+name: Compilar iOS (simulador)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-ios:
+    name: Compilar no macOS
+    runs-on: macos-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.13.0
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Gerar projeto iOS
+        run: npx expo prebuild --platform ios
+
+      - name: Instalar CocoaPods
+        run: |
+          cd ios
+          pod install --repo-update
+
+      - name: Descobrir workspace e scheme
+        run: |
+          WORKSPACE=$(find ios -maxdepth 1 -name '*.xcworkspace' | head -n 1)
+          SCHEME=$(xcodebuild -list -workspace "$WORKSPACE" -json | jq -r '.workspace.schemes[0]')
+          echo "WORKSPACE=$WORKSPACE" >> "$GITHUB_ENV"
+          echo "SCHEME=$SCHEME" >> "$GITHUB_ENV"
+          echo "Workspace: $WORKSPACE"
+          echo "Scheme: $SCHEME"
+
+      - name: Compilar app para simulador
+        run: |
+          xcodebuild \
+            -workspace "$WORKSPACE" \
+            -scheme "$SCHEME" \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Empacotar app do simulador
+        run: |
+          APP=$(find build/Build/Products/Debug-iphonesimulator -maxdepth 1 -name '*.app' | head -n 1)
+          echo "APP=$APP"
+          ditto -c -k --sequesterRsrc --keepParent "$APP" ios-simulator-app.zip
+
+      - name: Salvar artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: consagracao-ios-simulador
+          path: ios-simulator-app.zip
+          retention-days: 30
