@@ -1,56 +1,197 @@
-# Welcome to your Expo app 👋
+# Consagração a São José
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicativo católico para Android e iOS que acompanha o fiel na preparação de 33 dias para a consagração a São José. O app reúne formação, orações, calendário, acompanhamento de progresso e o ato de consagração em uma experiência visual inspirada na arte sacra: verde-musgo, dourado, marfim e iluminuras.
 
-## Get started
+![Tela inicial](docs/screenshots/inicio.jpg)
 
-1. Install dependencies
+## O que o aplicativo oferece
 
-   ```bash
-   npm install
-   ```
+- **Início** com menu completo, arte sacra e retomada da caminhada.
+- **Conheça São José**: vida, missão, virtudes, símbolos e presença na Igreja.
+- **O que é a consagração**: sentido, liberdade, compromissos e distinção entre adoração e veneração.
+- **Preparação dos 33 dias**: 33 meditações originais, com Escritura, silêncio e prece diária.
+- **Escolha da data**: calendário interativo; o início é calculado automaticamente.
+- **Orações**: orações fundamentais, súplicas tradicionais, Ladainha de São José (com as invocações de 2021) e o Ato de Consagração.
+- **Dúvidas frequentes**: respostas objetivas sobre a consagração, a preparação e a vida de fé.
+- **Datas dedicadas**: 19 de março, 1º de maio, Sagrada Família, 23 de janeiro, devoções mensais e semanais.
+- **Meu progresso**: dias concluídos, próximo dia, datas, grade de 33 dias e opção de recomeçar.
+- **Dia da consagração**: orientações antes, durante e depois da entrega.
+- **Ato de Consagração**: texto devocional completo e registro local da consagração.
+- **Fontes, créditos e privacidade**: documentos, arte, nota editorial e informação sobre dados.
 
-2. Start the app
+## Como rodar
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Requisitos: Node.js 22.13 ou superior e npm.
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+No terminal do Expo, escolha:
 
-### Other setup steps
+- `w` para abrir a versão web;
+- `a` para Android (emulador ou dispositivo com Expo Go);
+- `i` para iOS (macOS com Xcode ou Expo Go).
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Também é possível usar diretamente:
 
-## Learn more
+```bash
+npm run web
+npm run android
+npm run ios
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## Validação já executada
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npm run typecheck   # TypeScript sem erros
+npm run lint        # ESLint sem erros
+npm run web:export  # exportação de produção para web
+```
 
-## Join the community
+A navegação, a criação da data, o cálculo dos 33 dias, a conclusão de dias, a persistência após recarregar, a alteração de data preservando o progresso, o recomeço e o registro da consagração foram testados na versão web. Os testes nativos Android/iOS precisam ser feitos em um ambiente com Android Studio/Xcode ou via EAS Build.
 
-Join our community of developers creating universal apps.
+Os scripts em `scripts/` (`capture.mjs`, `date-flow.mjs`, `consecration-flow.mjs` e `smoke.mjs`) são ferramentas opcionais de desenvolvimento. Eles usam `puppeteer-core` e o Chrome instalado no computador; não fazem parte do aplicativo publicado.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Gerar os aplicativos Android e iOS
+
+O projeto usa **EAS Build** (nuvem), sem precisar manter pastas nativas no repositório.
+
+```bash
+npx eas-cli@latest login
+npx eas-cli@latest build:configure
+npx eas-cli@latest build --platform android --profile preview
+npx eas-cli@latest build --platform ios --profile production
+```
+
+- **Android:** o perfil `preview` gera um APK para teste; o perfil `production` gera o pacote para a Play Store.
+- **iOS:** é necessária uma conta Apple Developer e configuração no App Store Connect.
+- Os identificadores estão em `app.json`: `com.consagracaosaojose.app`. Altere-os antes de publicar, se necessário.
+- A versão do app e os números de build também ficam em `app.json`; o `eas.json` está configurado com incremento automático no perfil de produção.
+
+## Estrutura
+
+```text
+src/app/                 Rotas do Expo Router
+  index.tsx              Início
+  conheca.tsx            Formação sobre São José
+  consagracao.tsx        Explicação da consagração
+  preparacao/            Lista e detalhe dos 33 dias
+  data.tsx               Calendário e cálculo da data
+  oracoes/               Lista e detalhe das orações
+  duvidas.tsx            Perguntas frequentes
+  datas.tsx              Calendário devocional
+  progresso.tsx          Acompanhamento local
+  dia-consagracao.tsx    Orientações do dia 33
+  ato-consagracao.tsx    Ato de entrega
+  fontes.tsx             Referências, arte e privacidade
+  _layout.tsx            Fontes, splash e navegação
+
+src/components/          Ornamentos vetoriais e componentes visuais
+src/content/             Todo o conteúdo editorial
+  dias.ts                33 meditações
+  oracoes.ts             Orações e ladainha
+  faq.ts                 Dúvidas frequentes
+  datas.ts               Datas dedicadas
+  jose.ts                Biografia, virtudes e símbolos
+  consagracao.ts         Formação sobre a consagração
+  fontes.ts              Referências, créditos e avisos
+src/lib/dates.ts         Cálculos e formatação de datas
+src/state/plan-context.tsx  Plano e progresso no AsyncStorage
+src/theme.ts             Cores, fontes, espaçamentos e sombras
+assets/art/              Reproduções de arte sacra em domínio público
+assets/images/           Ícone, splash e favicon
+docs/screenshots/        Capturas para documentação
+scripts/                 Ferramentas de captura/teste visual (desenvolvimento)
+```
+
+## Como atualizar os conteúdos
+
+Todo o texto está separado da interface, em `src/content/`:
+
+- **Meditações:** edite `dias.ts`. Cada item tem dia, título, subtítulo, etapa, referência bíblica, citação, meditação, pergunta de silêncio, prece e fonte.
+- **Orações:** edite `oracoes.ts`. A ladainha tem um campo próprio (`ladainha`) para exibir as invocações em duas colunas.
+- **Dúvidas:** edite `faq.ts`, agrupadas por tema.
+- **Datas:** edite `datas.ts`; datas móveis, como a Sagrada Família, são calculadas em `src/lib/dates.ts`.
+- **Fontes:** mantenha `fontes.ts` atualizado sempre que acrescentar uma citação ou documento.
+
+Depois de editar, rode `npm run typecheck` e `npm run lint`.
+
+### Lógica dos 33 dias
+
+O aplicativo segue o método mais difundido: **o 33º dia é o próprio dia da consagração**. Por isso, ao escolher uma data:
+
+- o início é calculado como `data da consagração - 32 dias`;
+- o dia 1 recebe a data de início;
+- o dia 33 recebe a data escolhida para a consagração;
+- o progresso é salvo localmente e pode ser retomado;
+- alterar a data mantém os dias já concluídos; usar **Recomeçar** apaga o plano.
+
+Essa escolha está explicada dentro do app, na seção de dúvidas, e pode ser adaptada no código se o projeto optar por outra forma de contagem.
+
+## Persistência e privacidade
+
+- O plano é salvo com `@react-native-async-storage/async-storage` no próprio dispositivo.
+- Não há login, cadastro, analytics, anúncios ou envio de dados para servidores.
+- A chave usada é `@consagracao-sao-jose/plano-v1`.
+- O botão **Recomeçar** remove a data e os dias concluídos.
+- Desinstalar o app ou limpar os dados do aparelho apaga o progresso.
+
+Essas informações também aparecem na tela **Fontes, créditos e privacidade**.
+
+## Conteúdo e referências
+
+O roteiro de meditações, as preces diárias e os textos de apoio foram **redigidos originalmente para este projeto**, com base na Escritura, no Catecismo e nos documentos do Magistério. O app não reproduz o livro _Consagração a São José_, do Pe. Donald H. Calloway, nem outros materiais protegidos. As citações pontuais indicam a fonte.
+
+Principais referências:
+
+- Bíblia Sagrada (Mateus 1–2; Lucas 1–2; e demais passagens citadas).
+- Catecismo da Igreja Católica.
+- Papa Francisco, _Patris Corde_ (2020).
+- São João Paulo II, _Redemptoris Custos_ (1989).
+- Leão XIII, _Quamquam Pluries_ (1889) e _Rerum Novarum_ (1891).
+- Pio IX, _Quemadmodum Deus_ (1870).
+- Congregação para o Culto Divino, Ladainha de São José (1909; invocações de 2021; tradução brasileira da CNBB).
+- Santa Teresa de Ávila, _Livro da Vida_, 6, 6-8 (citada por _Patris Corde_).
+
+Links completos e descrições estão em `src/content/fontes.ts` e na tela de fontes do app.
+
+### Arte sacra
+
+As imagens são reproduções de obras em domínio público, obtidas no Wikimedia Commons:
+
+- Bartolomé Esteban Murillo, _São José conduzindo o Menino Jesus_, c. 1670 (Museu Hermitage).
+- Guido Reni, _São José e o Menino Jesus_, c. 1635-1640 (Museum of Fine Arts, Houston).
+- Georges de La Tour, _São José, o carpinteiro_, c. 1642 (Museu do Louvre).
+- Bartolomé Esteban Murillo, _A Fuga para o Egito_, c. 1647-1650 (Detroit Institute of Arts).
+
+Os créditos completos estão na tela **Fontes, créditos e privacidade**.
+
+### Ícone do aplicativo
+
+O ícone é uma ilustração vetorial minimalista de São José com auréola, lírio e cajado, em verde-musgo e dourado, com a inscrição “Consagração a São José” em uma faixa inferior. Os arquivos finais são:
+
+- `assets/images/icon.png` — 1024×1024;
+- `assets/images/adaptive-icon.png` — foreground adaptativo do Android;
+- `assets/images/splash-icon.png` — splash;
+- `assets/images/favicon.png` — favicon;
+- `assets/store/play-store-icon-512.png` — ícone 512×512 para a ficha da Play Store.
+
+As fontes vetoriais estão em `assets/store/emblem-source.svg` e `assets/store/icon-source.svg`. Para regerar os PNGs depois de editar o SVG:
+
+```bash
+node scripts/render-icons.mjs
+```
+
+### Fontes tipográficas
+
+Cinzel, EB Garamond e Pinyon Script são distribuídas pela Google Fonts sob a SIL Open Font License e carregadas pelos pacotes `@expo-google-fonts`.
+
+## Observações importantes antes de publicar
+
+1. **Revisão eclesial:** antes de publicar nas lojas, recomenda-se uma revisão teológica e editorial por pessoa habilitada da diocese ou comunidade. O conteúdo foi redigido com cuidado, mas um aplicativo de formação deve passar por essa leitura pastoral.
+2. **Direitos de imagem:** as obras usadas são de domínio público. Se forem adicionadas novas imagens, confirme a licença e atualize os créditos.
+3. **Identificadores:** altere `ios.bundleIdentifier` e `android.package` em `app.json` se o domínio ou a marca forem diferentes.
+4. **Política de privacidade:** a tela de fontes contém a informação básica. Para as lojas, pode ser necessário publicar também uma política de privacidade em URL pública, mesmo quando o app não coleta dados.
+5. **Versão:** atualize `version`, `ios.buildNumber` e `android.versionCode` a cada envio às lojas.

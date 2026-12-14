@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F6E3B0"/>
+      <stop offset="0.5" stop-color="#CDA75E"/>
+      <stop offset="1" stop-color="#9A7736"/>
+    </linearGradient>
+    <radialGradient id="skin" cx="42%" cy="30%" r="85%">
+      <stop offset="0" stop-color="#F6E5C8"/>
+      <stop offset="0.65" stop-color="#E6CCA5"/>
+      <stop offset="1" stop-color="#D2B183"/>
+    </radialGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#523A26"/>
+      <stop offset="1" stop-color="#2C1E13"/>
+    </linearGradient>
+    <linearGradient id="robe" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D8A859"/>
+      <stop offset="0.55" stop-color="#BD8A41"/>
+      <stop offset="1" stop-color="#93672E"/>
+    </linearGradient>
+    <linearGradient id="tunic" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1A4A31"/>
+      <stop offset="1" stop-color="#0C291A"/>
+    </linearGradient>
+    <linearGradient id="petal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFDF6"/>
+      <stop offset="1" stop-color="#F0E2C8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- auréola -->
+  <circle cx="512" cy="408" r="236" fill="none" stroke="url(#gold)" stroke-width="9"/>
+  <circle cx="512" cy="408" r="218" fill="none" stroke="#EAD090" stroke-width="2.5" opacity="0.55"/>
+
+  <!-- manto -->
+  <path d="M150 1200 C176 884 268 746 408 678 L616 678 C756 746 848 884 874 1200 Z" fill="url(#robe)"/>
+  <path d="M408 678 C362 728 316 838 286 1030" fill="none" stroke="#F0D18E" stroke-width="5" opacity="0.32" stroke-linecap="round"/>
+  <path d="M616 678 C662 728 708 838 738 1030" fill="none" stroke="#F0D18E" stroke-width="5" opacity="0.32" stroke-linecap="round"/>
+  <path d="M280 1000 C340 940 420 900 512 900 C604 900 684 940 744 1000" fill="none" stroke="#8E642C" stroke-width="5" opacity="0.28"/>
+
+  <!-- pescoço e túnica -->
+  <path d="M468 560 L556 560 L556 676 C556 690 468 690 468 676 Z" fill="#D5B88C"/>
+  <path d="M468 606 C492 626 532 626 556 606" fill="none" stroke="#B8966A" stroke-width="4" opacity="0.5"/>
+  <path d="M446 672 C474 748 496 812 512 858 C528 812 550 748 578 672 C558 662 536 656 512 656 C488 656 466 662 446 672 Z" fill="url(#tunic)"/>
+  <path d="M446 672 C474 748 496 812 512 858" fill="none" stroke="url(#gold)" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+  <path d="M578 672 C550 748 528 812 512 858" fill="none" stroke="url(#gold)" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- cabelo posterior, orelhas e rosto -->
+  <path d="M392 456 C376 332 438 250 512 248 C586 250 648 332 632 456 C644 504 630 556 606 592 L418 592 C394 556 380 504 392 456 Z" fill="url(#hair)"/>
+  <ellipse cx="409" cy="478" rx="17" ry="29" fill="#D5B88C"/>
+  <ellipse cx="615" cy="478" rx="17" ry="29" fill="#D5B88C"/>
+  <path d="M409 466 C416 476 416 486 410 492" fill="none" stroke="#B8966A" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M615 466 C608 476 608 486 614 492" fill="none" stroke="#B8966A" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M412 432 C412 334 452 292 512 292 C572 292 612 334 612 432 L612 512 C612 566 566 608 512 608 C458 608 412 566 412 512 Z" fill="url(#skin)"/>
+
+  <!-- cabelo -->
+  <path d="M396 454 C382 338 436 256 512 254 C588 256 642 338 628 454 C612 390 576 354 512 350 C448 354 412 390 396 454 Z" fill="url(#hair)"/>
+  <path d="M396 446 C386 486 392 530 412 554 L420 468 Z" fill="url(#hair)"/>
+  <path d="M628 446 C638 486 632 530 612 554 L604 468 Z" fill="url(#hair)"/>
+  <path d="M444 334 C464 308 488 294 512 292" fill="none" stroke="#7A5A3C" stroke-width="7" stroke-linecap="round" opacity="0.55"/>
+  <path d="M580 334 C560 308 536 294 512 292" fill="none" stroke="#7A5A3C" stroke-width="7" stroke-linecap="round" opacity="0.55"/>
+  <path d="M438 388 C452 372 470 362 488 358" fill="none" stroke="#7A5A3C" stroke-width="5" stroke-linecap="round" opacity="0.35"/>
+  <path d="M586 388 C572 372 554 362 536 358" fill="none" stroke="#7A5A3C" stroke-width="5" stroke-linecap="round" opacity="0.35"/>
+
+  <!-- expressão serena -->
+  <path d="M450 444 C462 436 478 434 490 438" fill="none" stroke="#4C3523" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+  <path d="M574 444 C562 436 546 434 534 438" fill="none" stroke="#4C3523" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+  <path d="M450 464 C460 454 476 454 486 464" fill="none" stroke="#3A291B" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M538 464 C548 454 564 454 574 464" fill="none" stroke="#3A291B" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M510 448 C514 468 520 488 520 500 C520 508 514 512 506 506" fill="none" stroke="#B08762" stroke-width="4.5" stroke-linecap="round" opacity="0.9"/>
+
+  <!-- barba e bigode -->
+  <path d="M408 496 C406 548 430 594 468 624 C490 646 500 664 512 682 C524 664 534 646 556 624 C594 594 618 548 616 496 C600 540 570 566 512 566 C454 566 424 540 408 496 Z" fill="url(#hair)"/>
+  <path d="M512 540 C496 529 472 529 456 542 C474 550 494 549 512 543 Z" fill="#3A291B"/>
+  <path d="M512 540 C528 529 552 529 568 542 C550 550 530 549 512 543 Z" fill="#3A291B"/>
+  <path d="M496 554 C506 560 518 560 528 554" fill="none" stroke="#9A644E" stroke-width="3.5" stroke-linecap="round" opacity="0.9"/>
+  <path d="M480 600 C488 626 500 650 512 666" fill="none" stroke="#7A5A3C" stroke-width="4" stroke-linecap="round" opacity="0.35"/>
+  <path d="M544 600 C536 626 524 650 512 666" fill="none" stroke="#7A5A3C" stroke-width="4" stroke-linecap="round" opacity="0.35"/>
+
+  <!-- cajado -->
+  <path d="M252 1160 C240 960 230 720 242 478 C246 444 274 428 296 444 C312 456 316 480 304 498" fill="none" stroke="url(#gold)" stroke-width="18" stroke-linecap="round"/>
+  <path d="M250 1160 C240 980 232 760 240 560" fill="none" stroke="#8E6A33" stroke-width="3" opacity="0.4"/>
+
+  <!-- mão esquerda -->
+  <ellipse cx="250" cy="752" rx="30" ry="23" fill="url(#skin)"/>
+  <path d="M234 746 C244 754 258 754 268 746" fill="none" stroke="#B08762" stroke-width="3.2" stroke-linecap="round" opacity="0.75"/>
+  <path d="M232 760 C244 768 260 768 270 760" fill="none" stroke="#B08762" stroke-width="3.2" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- lírio -->
+  <path d="M770 1160 C762 1000 752 840 754 692" fill="none" stroke="#5F8E59" stroke-width="10" stroke-linecap="round"/>
+  <path d="M760 862 C786 838 814 836 836 850 C812 866 784 872 760 862 Z" fill="#4C7A4B"/>
+  <path d="M752 798 C726 778 700 778 680 792 C702 808 730 812 752 798 Z" fill="#4C7A4B"/>
+  <ellipse cx="758" cy="752" rx="31" ry="23" fill="url(#skin)"/>
+  <path d="M742 746 C752 754 766 754 776 746" fill="none" stroke="#B08762" stroke-width="3.2" stroke-linecap="round" opacity="0.75"/>
+  <path d="M740 760 C752 768 768 768 778 760" fill="none" stroke="#B08762" stroke-width="3.2" stroke-linecap="round" opacity="0.55"/>
+  <path d="M744 688 C716 684 690 650 696 604 C724 618 742 648 744 688 Z" fill="url(#petal)" stroke="url(#gold)" stroke-width="3"/>
+  <path d="M764 688 C792 684 818 650 812 604 C784 618 766 648 764 688 Z" fill="url(#petal)" stroke="url(#gold)" stroke-width="3"/>
+  <path d="M754 692 C730 658 726 608 754 568 C782 608 778 658 754 692 Z" fill="#FFFDF6" stroke="url(#gold)" stroke-width="3.2"/>
+  <path d="M754 686 L730 632 M754 686 L754 606 M754 686 L778 632" fill="none" stroke="#C9A45C" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="730" cy="632" r="6" fill="#D9B36C"/>
+  <circle cx="754" cy="606" r="6" fill="#D9B36C"/>
+  <circle cx="778" cy="632" r="6" fill="#D9B36C"/>
+</svg>
