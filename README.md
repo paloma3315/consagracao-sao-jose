@@ -11,7 +11,7 @@ Aplicativo católico para Android e iOS que acompanha o fiel na preparação de 
 ## Android e iOS
 
 - **Android:** APK gratuito publicado nas Releases. Veja o link abaixo.
-- **iOS:** o projeto está preparado para iPhone/iPad. O workflow `.github/workflows/ios-simulator.yml` compila o app no macOS do GitHub Actions e foi validado com sucesso em 14/12/2026 (app de simulador gerado). Para instalar no iPhone e enviar ao TestFlight é necessário ter uma conta **Apple Developer Program** e configurar as credenciais no EAS. O passo a passo está em [docs/ios-testflight.md](docs/ios-testflight.md).
+- **iOS:** o projeto iOS fica apenas no GitHub como código-fonte e build de simulador. O workflow `.github/workflows/ios-simulator.yml` compila o app no macOS do GitHub Actions e foi validado com sucesso em 14/12/2026. O envio ao TestFlight/App Store foi cancelado e não faz parte do escopo atual. Veja [docs/ios.md](docs/ios.md).
 
 ## Baixar o APK para Android
 
@@ -109,21 +109,21 @@ A navegação, a criação da data, o cálculo dos 33 dias, a conclusão de dias
 
 Os scripts em `scripts/` (`capture.mjs`, `date-flow.mjs`, `consecration-flow.mjs` e `smoke.mjs`) são ferramentas opcionais de desenvolvimento. Eles usam `puppeteer-core` e o Chrome instalado no computador; não fazem parte do aplicativo publicado.
 
-## Gerar os aplicativos Android e iOS
+## Gerar o APK Android
 
-O projeto usa **EAS Build** (nuvem), sem precisar manter pastas nativas no repositório.
+O projeto usa **EAS Build** (nuvem), sem precisar manter pastas nativas no repositório. O APK também é gerado automaticamente pelo workflow `.github/workflows/android-apk.yml`.
 
 ```bash
 npx eas-cli@latest login
 npx eas-cli@latest build:configure
 npx eas-cli@latest build --platform android --profile preview
-npx eas-cli@latest build --platform ios --profile production
+npx eas-cli@latest build --platform android --profile production
 ```
 
-- **Android:** o perfil `preview` gera um APK para teste; o perfil `production` gera o pacote para a Play Store.
-- **iOS:** é necessária uma conta Apple Developer e configuração no App Store Connect.
+- O perfil `preview` gera um APK para teste; o perfil `production` gera o pacote para a Play Store.
 - Os identificadores estão em `app.json`: `com.consagracaosaojose.app`. Altere-os antes de publicar, se necessário.
 - A versão do app e os números de build também ficam em `app.json`; o `eas.json` está configurado com incremento automático no perfil de produção.
+- Para o iOS, o projeto permanece apenas no GitHub (código e build de simulador); não há envio ao TestFlight/App Store.
 
 ## Estrutura
 
