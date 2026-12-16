@@ -28,6 +28,8 @@ O app passa a abrir em tela cheia, com ícone próprio. O progresso fica salvo n
 
 ![QR code da versão web/PWA para iPhone e Android](docs/qrcode-web.png)
 
+Arquivo do QR code na release: `https://github.com/paloma3315/consagracao-sao-jose/releases/latest/download/qrcode-web.png`
+
 Para gerar novamente o QR code: `node scripts/generate-qr.mjs web`. Detalhes técnicos e de manutenção estão em [docs/web.md](docs/web.md).
 
 ## Baixar o APK para Android
