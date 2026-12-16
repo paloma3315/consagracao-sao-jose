@@ -25,7 +25,10 @@
     "web": {
       "bundler": "metro",
       "output": "single",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/favicon.png",
+      "lang": "pt-BR",
+      "themeColor": "#081C12",
+      "description": "Aplicativo católico para a preparação de 33 dias para a consagração a São José."
     },
     "plugins": [
       "expo-router",
@@ -41,7 +44,8 @@
     ],
     "experiments": {
       "typedRoutes": true,
-      "reactCompiler": true
+      "reactCompiler": true,
+      "baseUrl": "/consagracao-sao-jose"
     }
   }
 }

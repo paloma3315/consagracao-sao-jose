@@ -4,8 +4,35 @@ import QRCode from 'qrcode';
 import puppeteer from 'puppeteer-core';
 
 const root = process.cwd();
-const url =
-  'https://github.com/paloma3315/consagracao-sao-jose/releases/latest/download/consagracao-sao-jose.apk';
+
+const targets = {
+  apk: {
+    url: 'https://github.com/paloma3315/consagracao-sao-jose/releases/latest/download/consagracao-sao-jose.apk',
+    eyebrow: 'Baixe o aplicativo',
+    subtitle: 'Aponte a câmera do celular e baixe o APK gratuitamente.',
+    download: 'Android <span>·</span> download gratuito',
+    urlText: 'github.com/paloma3315/consagracao-sao-jose',
+    output: 'docs/qrcode-apk.png',
+  },
+  web: {
+    url: 'https://paloma3315.github.io/consagracao-sao-jose/',
+    eyebrow: 'Use no iPhone ou Android',
+    subtitle: 'Aponte a câmera do celular e abra a versão web gratuita.',
+    download: 'iPhone e Android <span>·</span> acesso gratuito',
+    urlText: 'paloma3315.github.io/consagracao-sao-jose',
+    output: 'docs/qrcode-web.png',
+  },
+};
+
+const targetName = process.argv[2] ?? 'apk';
+const target = targets[targetName];
+
+if (!target) {
+  console.error(`Destino inválido: ${targetName}. Use "apk" ou "web".`);
+  process.exit(1);
+}
+
+const { url } = target;
 
 const readFont = (relativePath) =>
   fs.readFileSync(path.join(root, relativePath)).toString('base64');
@@ -179,14 +206,14 @@ const html = `<!doctype html>
     <div class="corner tl"></div><div class="corner tr"></div>
     <div class="corner bl"></div><div class="corner br"></div>
     <div class="content">
-      <div class="eyebrow">Baixe o aplicativo</div>
+      <div class="eyebrow">${target.eyebrow}</div>
       <div class="title">Consagração a</div>
       <div class="script">São José</div>
       <div class="divider"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
-      <div class="subtitle">Aponte a câmera do celular e baixe o APK gratuitamente.</div>
+      <div class="subtitle">${target.subtitle}</div>
       <div class="qr-panel">${qrSvg}</div>
-      <div class="download">Android <span>·</span> download gratuito</div>
-      <div class="url">github.com/paloma3315/consagracao-sao-jose</div>
+      <div class="download">${target.download}</div>
+      <div class="url">${target.urlText}</div>
       <div class="footer">Consagração a São José · 33 dias</div>
     </div>
   </div>
@@ -205,7 +232,7 @@ await page.setContent(html, { waitUntil: 'load' });
 await page.evaluate(() => document.fonts.ready);
 await new Promise((resolve) => setTimeout(resolve, 350));
 
-const out = path.join(root, 'docs/qrcode-apk.png');
+const out = path.join(root, target.output);
 await page.screenshot({ path: out, type: 'png' });
 await browser.close();
 

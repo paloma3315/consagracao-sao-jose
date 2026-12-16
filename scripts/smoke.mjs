@@ -13,7 +13,7 @@ page.on('console', (message) => {
   if (message.type() === 'error') failures.push(`console: ${message.text()}`);
 });
 
-const base = 'http://localhost:8081';
+const base = process.env.SMOKE_BASE ?? 'http://localhost:8081';
 const routes = [
   '/',
   '/conheca',

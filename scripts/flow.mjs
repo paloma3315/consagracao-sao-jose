@@ -10,7 +10,7 @@ const page = await browser.newPage();
 await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: false });
 page.on('pageerror', (error) => console.log(`PAGE EXCEPTION: ${error.message}`));
 
-const base = 'http://localhost:8081';
+const base = process.env.SMOKE_BASE ?? 'http://localhost:8081';
 const shot = async (name) => {
   await page.screenshot({
     path: `C:/Users/breno/AppData/Local/Temp/opencode/${name}.png`,
@@ -61,7 +61,7 @@ await clickText('CONCLUIR ESTE DIA');
 await waitForText('DIA CONCLUÍDO');
 await shot('flow-04-day1-done');
 body = await text();
-console.log('Dia concluído:', body.includes('DIA CONCLUÍDO'));
+console.log('Dia concluído:', body.toLowerCase().includes('dia concluído'));
 
 await page.goto(`${base}/progresso`, { waitUntil: 'networkidle2' });
 await new Promise((resolve) => setTimeout(resolve, 900));

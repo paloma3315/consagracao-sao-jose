@@ -1,6 +1,6 @@
 # Consagração a São José
 
-Aplicativo católico para Android e iOS que acompanha o fiel na preparação de 33 dias para a consagração a São José. O app reúne formação, orações, calendário, acompanhamento de progresso e o ato de consagração em uma experiência visual inspirada na arte sacra: verde-musgo, dourado, marfim e iluminuras.
+Aplicativo católico para Android e para a web (PWA, que funciona também no iPhone), com o projeto iOS disponível no GitHub. Acompanha o fiel na preparação de 33 dias para a consagração a São José e reúne formação, orações, calendário, acompanhamento de progresso e o ato de consagração em uma experiência visual inspirada na arte sacra: verde-musgo, dourado, marfim e iluminuras.
 
 ![Tela inicial](docs/screenshots/inicio.jpg)
 
@@ -8,10 +8,27 @@ Aplicativo católico para Android e iOS que acompanha o fiel na preparação de 
 
 - [GitHub Project — Consagração a São José](https://github.com/users/paloma3315/projects/2)
 
-## Android e iOS
+## Android, web/PWA e iOS
 
 - **Android:** APK gratuito publicado nas Releases. Veja o link abaixo.
-- **iOS:** o projeto iOS fica apenas no GitHub como código-fonte e build de simulador. O workflow `.github/workflows/ios-simulator.yml` compila o app no macOS do GitHub Actions e foi validado com sucesso em 14/12/2026. O envio ao TestFlight/App Store foi cancelado e não faz parte do escopo atual. Veja [docs/ios.md](docs/ios.md).
+- **Web/PWA (funciona também no iPhone):** **https://paloma3315.github.io/consagracao-sao-jose/** — gratuita, sem lojas e com funcionamento offline após o primeiro carregamento. Publicada no GitHub Pages pelo workflow `.github/workflows/web-pages.yml`. Veja [docs/web.md](docs/web.md).
+- **iOS (projeto):** o projeto iOS fica apenas no GitHub como código-fonte e build de simulador. O workflow `.github/workflows/ios-simulator.yml` compila o app no macOS do GitHub Actions e foi validado com sucesso em 14/12/2026. O envio ao TestFlight/App Store foi cancelado e não faz parte do escopo atual. Veja [docs/ios.md](docs/ios.md).
+
+## Usar no iPhone (versão web/PWA)
+
+A forma gratuita de usar o aplicativo no iPhone é pela versão web/PWA:
+
+**https://paloma3315.github.io/consagracao-sao-jose/**
+
+1. Abra o link no **Safari** do iPhone.
+2. Toque em **Compartilhar** (ícone de quadrado com seta).
+3. Escolha **Adicionar à Tela de Início** e confirme em **Adicionar**.
+
+O app passa a abrir em tela cheia, com ícone próprio. O progresso fica salvo no próprio aparelho e o conteúdo essencial continua disponível offline depois do primeiro carregamento. No Android, o link também funciona no Chrome, com opção de instalar o app ou adicionar à tela inicial.
+
+![QR code da versão web/PWA para iPhone e Android](docs/qrcode-web.png)
+
+Para gerar novamente o QR code: `node scripts/generate-qr.mjs web`. Detalhes técnicos e de manutenção estão em [docs/web.md](docs/web.md).
 
 ## Baixar o APK para Android
 
@@ -25,7 +42,7 @@ Link direto para o arquivo:
 https://github.com/paloma3315/consagracao-sao-jose/releases/latest/download/consagracao-sao-jose.apk
 ```
 
-## QR code para compartilhar
+## QR code do APK Android
 
 Aponte a câmera do celular para o código abaixo. Ele abre o download direto do APK:
 
@@ -97,17 +114,25 @@ npm run android
 npm run ios
 ```
 
+Para gerar a versão web/PWA de produção:
+
+```bash
+npm run web:export   # gera dist/ com 404.html, manifesto, service worker e pré-cache
+```
+
+A publicação no GitHub Pages é automática pelo workflow `.github/workflows/web-pages.yml` a cada envio para `main`. Veja [docs/web.md](docs/web.md).
+
 ## Validação já executada
 
 ```bash
 npm run typecheck   # TypeScript sem erros
 npm run lint        # ESLint sem erros
-npm run web:export  # exportação de produção para web
+npm run web:export  # exportação de produção para web/PWA
 ```
 
-A navegação, a criação da data, o cálculo dos 33 dias, a conclusão de dias, a persistência após recarregar, a alteração de data preservando o progresso, o recomeço e o registro da consagração foram testados na versão web. Os testes nativos Android/iOS precisam ser feitos em um ambiente com Android Studio/Xcode ou via EAS Build.
+A navegação, a criação da data, o cálculo dos 33 dias, a conclusão de dias, a persistência após recarregar, a alteração de data preservando o progresso, o recomeço e o registro da consagração foram testados na versão web. A versão web/PWA também foi validada no subcaminho `/consagracao-sao-jose/`: 48 rotas, fluxos de data/progresso/consagração, manifesto e ícones, instalabilidade no Chrome, service worker com 55 arquivos em pré-cache e carregamento offline da página inicial e de rotas diretas. Os testes nativos Android/iOS precisam ser feitos em um ambiente com Android Studio/Xcode ou via EAS Build.
 
-Os scripts em `scripts/` (`capture.mjs`, `date-flow.mjs`, `consecration-flow.mjs` e `smoke.mjs`) são ferramentas opcionais de desenvolvimento. Eles usam `puppeteer-core` e o Chrome instalado no computador; não fazem parte do aplicativo publicado.
+Os scripts em `scripts/` (`capture.mjs`, `flow.mjs`, `date-flow.mjs`, `consecration-flow.mjs`, `smoke.mjs` e `generate-qr.mjs`) são ferramentas opcionais de desenvolvimento. Eles usam `puppeteer-core` e o Chrome instalado no computador; não fazem parte do aplicativo publicado. Os testes de navegação aceitam a variável `SMOKE_BASE` para apontar para outra URL (por exemplo, a versão publicada no GitHub Pages).
 
 ## Gerar o APK Android
 
@@ -155,10 +180,18 @@ src/content/             Todo o conteúdo editorial
 src/lib/dates.ts         Cálculos e formatação de datas
 src/state/plan-context.tsx  Plano e progresso no AsyncStorage
 src/theme.ts             Cores, fontes, espaçamentos e sombras
+public/                  HTML do PWA, manifesto, service worker e ícones
+  index.html             Metadados de iPhone/PWA e registro do service worker
+  manifest.json          Manifesto do PWA
+  sw.js                  Service worker (pré-cache e modo offline)
+  icons/                 Ícones 192, 512, maskable e Apple Touch Icon
 assets/art/              Reproduções de arte sacra em domínio público
 assets/images/           Ícone, splash e favicon
 docs/screenshots/        Capturas para documentação
-scripts/                 Ferramentas de captura/teste visual (desenvolvimento)
+docs/web.md              Publicação e manutenção da versão web/PWA
+docs/ios.md              Projeto iOS e build de simulador
+.github/workflows/       APK Android, iOS (simulador) e GitHub Pages
+scripts/                 Ferramentas de captura/teste, QR e finalização do export web
 ```
 
 ## Como atualizar os conteúdos
@@ -231,6 +264,7 @@ O ícone é uma ilustração vetorial minimalista de São José com auréola, l�
 - `assets/images/adaptive-icon.png` — foreground adaptativo do Android;
 - `assets/images/splash-icon.png` — splash;
 - `assets/images/favicon.png` — favicon;
+- `public/icons/` — ícones do PWA (192×192, 512×512, maskable 512×512 e Apple Touch Icon 180×180);
 - `assets/store/play-store-icon-512.png` — ícone 512×512 para a ficha da Play Store.
 
 As fontes vetoriais estão em `assets/store/emblem-source.svg` e `assets/store/icon-source.svg`. Para regerar os PNGs depois de editar o SVG:

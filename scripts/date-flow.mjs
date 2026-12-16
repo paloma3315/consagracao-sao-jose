@@ -12,7 +12,7 @@ page.on('console', (message) => {
   if (message.type() === 'error') console.log(`PAGE ERROR: ${message.text()}`);
 });
 
-const base = 'http://localhost:8081';
+const base = process.env.SMOKE_BASE ?? 'http://localhost:8081';
 const wait = (time) => new Promise((resolve) => setTimeout(resolve, time));
 const clickText = async (needle) => {
   const clicked = await page.evaluate((value) => {

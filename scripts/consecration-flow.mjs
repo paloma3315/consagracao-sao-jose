@@ -12,7 +12,7 @@ page.on('console', (message) => {
   if (message.type() === 'error') console.log(`PAGE ERROR: ${message.text()}`);
 });
 
-const base = 'http://localhost:8081';
+const base = process.env.SMOKE_BASE ?? 'http://localhost:8081';
 const wait = (time) => new Promise((resolve) => setTimeout(resolve, time));
 const clickText = async (needle) => {
   const clicked = await page.evaluate((value) => {
@@ -55,11 +55,11 @@ await shot('consecration-01-progress-32');
 await page.goto(`${base}/ato-consagracao`, { waitUntil: 'networkidle2' });
 await wait(700);
 text = await bodyText();
-console.log('Ato disponível:', text.includes('Registrar minha consagração'));
+console.log('Ato disponível:', text.toLowerCase().includes('registrar minha consagração'));
 await clickText('REGISTRAR MINHA CONSAGRAÇÃO');
 await wait(900);
 text = await bodyText();
-console.log('Consagração registrada:', text.includes('Consagração registrada'));
+console.log('Consagração registrada:', text.toLowerCase().includes('consagração registrada'));
 await shot('consecration-02-registered');
 
 await page.goto(`${base}/progresso`, { waitUntil: 'networkidle2' });

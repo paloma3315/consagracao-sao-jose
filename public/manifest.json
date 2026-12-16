@@ -1,0 +1,35 @@
+{
+  "id": "/consagracao-sao-jose/",
+  "name": "Consagração a São José",
+  "short_name": "Consagração",
+  "description": "Aplicativo católico para a preparação de 33 dias para a consagração a São José.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "/consagracao-sao-jose/",
+  "scope": "/consagracao-sao-jose/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#081C12",
+  "theme_color": "#081C12",
+  "categories": ["books", "lifestyle"],
+  "icons": [
+    {
+      "src": "/consagracao-sao-jose/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/consagracao-sao-jose/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/consagracao-sao-jose/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
